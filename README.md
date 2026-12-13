@@ -47,6 +47,3 @@ python make_results_figures.py results/ccast_full_815147/experiment_20261123T211
 Scripts read the PostgreSQL password from `PGPASSWORD` or prompt for it. Never add the
 exclusion constraint to the local `reservation_project` database; it holds the demo's
 intentional double booking. The experiment and checks create and drop their own databases.
-
-AI assistance: OpenAI Codex and Claude helped write and debug this code; see the report's
-AI disclosure.
