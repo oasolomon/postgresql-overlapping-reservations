@@ -1,0 +1,126 @@
+mode=full job=815147 host=gpu0001 storage=node_local data_parent=/var/tmp/pbs.815147.bright04
+fstype=xfs
+CPU(s):                                  128
+Model name:                              AMD EPYC 7662 64-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      64
+Socket(s):                               2
+NUMA node(s):                            2
+               total        used        free      shared  buff/cache   available
+Mem:             502          63         403           1          41         439
+/dev/sda1       447G   25G  423G   6% /
+postgres (PostgreSQL) 18.7
+Python 3.12.16
+--- disk flush speed
+1 second per test
+O_DIRECT supported on this platform for open_datasync and open_sync.
+
+Compare file sync methods using one 8kB write:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                     21749.478 ops/sec      46 usecs/op
+        fdatasync                         20802.981 ops/sec      48 usecs/op
+        fsync                             19575.726 ops/sec      51 usecs/op
+        fsync_writethrough                              n/a
+        open_sync                         20385.735 ops/sec      49 usecs/op
+
+Compare file sync methods using two 8kB writes:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                     10718.421 ops/sec      93 usecs/op
+waiting for server to start.... done
+server started
+Ran 22 tests in 0.016s
+
+OK
+
+locking: all_checks_passed
+  identical: PASS (50/50 rounds, 0 retries)
+  partial: PASS (50/50 rounds, 0 retries)
+  adjacent: PASS (50/50 rounds, 0 retries)
+  different_resources: PASS (50/50 rounds, 0 retries)
+  sequential: PASS
+  invalid_intervals: PASS
+  unknown_resource: PASS
+
+serializable: all_checks_passed
+  identical: PASS (50/50 rounds, 50 retries)
+  partial: PASS (50/50 rounds, 50 retries)
+  adjacent: PASS (50/50 rounds, 50 retries)
+  different_resources: PASS (50/50 rounds, 50 retries)
+  sequential: PASS
+  invalid_intervals: PASS
+  unknown_resource: PASS
+  retries_observed: PASS
+  retry_limit_respected: PASS
+  independent_of_constraint: PASS
+
+exclusion: all_checks_passed
+  identical: PASS (50/50 rounds, 1 retries)
+  partial: PASS (50/50 rounds, 0 retries)
+  adjacent: PASS (50/50 rounds, 0 retries)
+  different_resources: PASS (50/50 rounds, 0 retries)
+  sequential: PASS
+  invalid_intervals: PASS
+  unknown_resource: PASS
+  constraint_installed: PASS
+  direct_sql_overlap_blocked: PASS
+
+Result: all_checks_passed
+Evidence saved to: /mmfs1/scratch/<user>/csci765_reservation/results/full_815147/strategy_checks_20261123T211250Z_368aa750.json
+[1/54] r0 spread       1 clients locking        2553.3 req/s  p95    0.42 ms  retries    0  gave up 0  errors 0  audit PASS
+[2/54] r0 spread       1 clients serializable   2548.2 req/s  p95    0.43 ms  retries    0  gave up 0  errors 0  audit PASS
+[3/54] r0 spread       1 clients exclusion      3757.5 req/s  p95    0.29 ms  retries    0  gave up 0  errors 0  audit PASS
+[4/54] r0 spread       4 clients locking        9207.8 req/s  p95    0.48 ms  retries    0  gave up 0  errors 0  audit PASS
+[5/54] r0 spread       4 clients serializable   9120.5 req/s  p95    0.46 ms  retries  277  gave up 0  errors 0  audit PASS
+[6/54] r0 spread       4 clients exclusion     13648.9 req/s  p95    0.33 ms  retries    0  gave up 0  errors 0  audit PASS
+[7/54] r0 spread       8 clients locking       16053.2 req/s  p95    0.59 ms  retries    0  gave up 0  errors 0  audit PASS
+[8/54] r0 spread       8 clients serializable  15892.4 req/s  p95    0.54 ms  retries  521  gave up 0  errors 0  audit PASS
+[9/54] r0 spread       8 clients exclusion     22540.9 req/s  p95    0.40 ms  retries    0  gave up 0  errors 0  audit PASS
+[10/54] r0 concentrated 1 clients locking        1007.1 req/s  p95    2.89 ms  retries    0  gave up 0  errors 0  audit PASS
+[11/54] r0 concentrated 1 clients serializable    716.2 req/s  p95    3.28 ms  retries    0  gave up 0  errors 0  audit PASS
+[12/54] r0 concentrated 1 clients exclusion      3802.6 req/s  p95    0.30 ms  retries    0  gave up 0  errors 0  audit PASS
+[13/54] r0 concentrated 4 clients locking        1879.0 req/s  p95    6.23 ms  retries    0  gave up 0  errors 0  audit PASS
+[14/54] r0 concentrated 4 clients serializable   1306.1 req/s  p95    3.83 ms  retries 8681  gave up 756  errors 0  audit PASS
+[15/54] r0 concentrated 4 clients exclusion     10856.6 req/s  p95    0.35 ms  retries    1  gave up 0  errors 0  audit PASS
+[16/54] r0 concentrated 8 clients locking        6075.0 req/s  p95    2.72 ms  retries    0  gave up 0  errors 0  audit PASS
+[17/54] r0 concentrated 8 clients serializable   6322.5 req/s  p95    4.27 ms  retries 7995  gave up 39  errors 0  audit PASS
+[18/54] r0 concentrated 8 clients exclusion     22643.6 req/s  p95    0.44 ms  retries    0  gave up 0  errors 0  audit PASS
+[19/54] r1 spread       1 clients serializable   2543.1 req/s  p95    0.42 ms  retries    0  gave up 0  errors 0  audit PASS
+[20/54] r1 spread       1 clients exclusion      3781.3 req/s  p95    0.29 ms  retries    0  gave up 0  errors 0  audit PASS
+[21/54] r1 spread       1 clients locking        2573.2 req/s  p95    0.41 ms  retries    0  gave up 0  errors 0  audit PASS
+[22/54] r1 spread       4 clients serializable   9277.3 req/s  p95    0.46 ms  retries  243  gave up 0  errors 0  audit PASS
+[23/54] r1 spread       4 clients exclusion     13889.0 req/s  p95    0.33 ms  retries    0  gave up 0  errors 0  audit PASS
+[24/54] r1 spread       4 clients locking        9625.8 req/s  p95    0.46 ms  retries    0  gave up 0  errors 0  audit PASS
+[25/54] r1 spread       8 clients serializable  15801.7 req/s  p95    0.54 ms  retries  610  gave up 0  errors 0  audit PASS
+[26/54] r1 spread       8 clients exclusion     22871.0 req/s  p95    0.39 ms  retries    0  gave up 0  errors 0  audit PASS
+[27/54] r1 spread       8 clients locking       16217.0 req/s  p95    0.59 ms  retries    0  gave up 0  errors 0  audit PASS
+[28/54] r1 concentrated 1 clients serializable   2219.4 req/s  p95    0.63 ms  retries    0  gave up 0  errors 0  audit PASS
+[29/54] r1 concentrated 1 clients exclusion      3801.3 req/s  p95    0.30 ms  retries    0  gave up 0  errors 0  audit PASS
+[30/54] r1 concentrated 1 clients locking         726.0 req/s  p95    2.88 ms  retries    0  gave up 0  errors 0  audit PASS
+[31/54] r1 concentrated 4 clients serializable   5175.1 req/s  p95    1.36 ms  retries 3980  gave up 4  errors 0  audit PASS
+[32/54] r1 concentrated 4 clients exclusion     12888.9 req/s  p95    0.36 ms  retries    0  gave up 0  errors 0  audit PASS
+[33/54] r1 concentrated 4 clients locking        1755.9 req/s  p95    6.50 ms  retries    0  gave up 0  errors 0  audit PASS
+[34/54] r1 concentrated 8 clients serializable   1197.3 req/s  p95   40.03 ms  retries 20468  gave up 2350  errors 0  audit PASS
+[35/54] r1 concentrated 8 clients exclusion     23550.0 req/s  p95    0.40 ms  retries    0  gave up 0  errors 0  audit PASS
+[36/54] r1 concentrated 8 clients locking        2642.8 req/s  p95   10.85 ms  retries    0  gave up 0  errors 0  audit PASS
+[37/54] r2 spread       1 clients exclusion      3762.3 req/s  p95    0.29 ms  retries    0  gave up 0  errors 0  audit PASS
+[38/54] r2 spread       1 clients locking        2559.3 req/s  p95    0.42 ms  retries    0  gave up 0  errors 0  audit PASS
+[39/54] r2 spread       1 clients serializable   2553.6 req/s  p95    0.42 ms  retries    0  gave up 0  errors 0  audit PASS
+[40/54] r2 spread       4 clients exclusion     13769.0 req/s  p95    0.33 ms  retries    0  gave up 0  errors 0  audit PASS
+[41/54] r2 spread       4 clients locking        9696.0 req/s  p95    0.46 ms  retries    0  gave up 0  errors 0  audit PASS
+[42/54] r2 spread       4 clients serializable   8909.6 req/s  p95    0.48 ms  retries  323  gave up 0  errors 0  audit PASS
+[43/54] r2 spread       8 clients exclusion     22332.7 req/s  p95    0.41 ms  retries    0  gave up 0  errors 0  audit PASS
+[44/54] r2 spread       8 clients locking       15865.4 req/s  p95    0.61 ms  retries    0  gave up 0  errors 0  audit PASS
+[45/54] r2 spread       8 clients serializable  15726.5 req/s  p95    0.54 ms  retries  556  gave up 0  errors 0  audit PASS
+[46/54] r2 concentrated 1 clients exclusion      3789.6 req/s  p95    0.30 ms  retries    0  gave up 0  errors 0  audit PASS
+[47/54] r2 concentrated 1 clients locking         697.2 req/s  p95    2.85 ms  retries    0  gave up 0  errors 0  audit PASS
+[48/54] r2 concentrated 1 clients serializable    780.2 req/s  p95    3.35 ms  retries    0  gave up 0  errors 0  audit PASS
+[49/54] r2 concentrated 4 clients exclusion     13669.3 req/s  p95    0.35 ms  retries    0  gave up 0  errors 0  audit PASS
+[50/54] r2 concentrated 4 clients locking        3182.0 req/s  p95    4.55 ms  retries    0  gave up 0  errors 0  audit PASS
+[51/54] r2 concentrated 4 clients serializable   5132.9 req/s  p95    1.43 ms  retries 4012  gave up 5  errors 0  audit PASS
+[52/54] r2 concentrated 8 clients exclusion     23825.0 req/s  p95    0.40 ms  retries    0  gave up 0  errors 0  audit PASS
+[53/54] r2 concentrated 8 clients locking        2410.8 req/s  p95   11.06 ms  retries    0  gave up 0  errors 0  audit PASS
+[54/54] r2 concentrated 8 clients serializable    781.1 req/s  p95   82.82 ms  retries 31181  gave up 4131  errors 0  audit PASS
+
+Result: completed_clean
+Evidence saved to: /mmfs1/scratch/<user>/csci765_reservation/results/full_815147/experiment_20261123T211253Z_71ac965f.json
+FINISHED check_exit=0 experiment_exit=0 storage=node_local

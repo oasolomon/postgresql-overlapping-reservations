@@ -1,0 +1,180 @@
+{
+  "run_id": "20261123T211250Z_368aa750",
+  "purpose": "Correctness checks; not a performance benchmark",
+  "started_at_utc": "2026-11-23T21:12:50.927412+00:00",
+  "rounds_per_pair_case": 50,
+  "python_version": "3.12.16",
+  "psycopg2_version": "2.9.13 (dt dec pq3 ext lo64)",
+  "strategies": {
+    "locking": {
+      "status": "all_checks_passed",
+      "cases": {
+        "identical": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "partial": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "adjacent": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "different_resources": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "sequential": {
+          "passed": true
+        },
+        "invalid_intervals": {
+          "passed": true,
+          "statuses": [
+            "rejected_invalid_time",
+            "rejected_invalid_time"
+          ]
+        },
+        "unknown_resource": {
+          "passed": true
+        }
+      }
+    },
+    "serializable": {
+      "status": "all_checks_passed",
+      "cases": {
+        "identical": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 50,
+          "failures": []
+        },
+        "partial": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 50,
+          "failures": []
+        },
+        "adjacent": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 50,
+          "failures": []
+        },
+        "different_resources": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 50,
+          "failures": []
+        },
+        "sequential": {
+          "passed": true
+        },
+        "invalid_intervals": {
+          "passed": true,
+          "statuses": [
+            "rejected_invalid_time",
+            "rejected_invalid_time"
+          ]
+        },
+        "unknown_resource": {
+          "passed": true
+        },
+        "retries_observed": {
+          "passed": true,
+          "retries": 50
+        },
+        "retry_limit_respected": {
+          "passed": true,
+          "statuses": [
+            "accepted",
+            "failed_retries_exhausted"
+          ]
+        },
+        "independent_of_constraint": {
+          "passed": true
+        }
+      }
+    },
+    "exclusion": {
+      "status": "all_checks_passed",
+      "cases": {
+        "identical": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 1,
+          "failures": []
+        },
+        "partial": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "adjacent": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "different_resources": {
+          "passed": true,
+          "rounds": 50,
+          "rounds_passed": 50,
+          "retries": 0,
+          "failures": []
+        },
+        "sequential": {
+          "passed": true
+        },
+        "invalid_intervals": {
+          "passed": true,
+          "statuses": [
+            "rejected_invalid_time",
+            "rejected_invalid_time"
+          ]
+        },
+        "unknown_resource": {
+          "passed": true
+        },
+        "constraint_installed": {
+          "passed": true
+        },
+        "direct_sql_overlap_blocked": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "postgresql_version": "PostgreSQL 18.7 on x86_64-conda-linux-gnu, compiled by x86_64-conda-linux-gnu-cc (conda-forge gcc 15.3.0-7) 15.3.0, 64-bit",
+  "source_sha256": {
+    "check_strategies.py": "2c29914a0716f7bad6897e4f6f6d041d689604e5e29f932d2fa0c0f895903fcf",
+    "booking_client.py": "7758d6866ff3da747cec4c61041cd22a38968dbdf4264ce7f798a62efe4e1b12",
+    "booking_serializable.py": "8a7ae9ce5acc9d5ca53e6230dcbe343dac7d7487e7e03dcb1d227bd0e2e8460c",
+    "booking_exclusion.py": "80d451605b07f36899f215b5d03e34eff45bd4e063231d73f65a5e8ac4d84e56",
+    "exclusion_constraint.sql": "b749a1a67bd2fcb41ae9cf6191fbb559f7b7141334d23d07214b0fad16067cbe",
+    "schema.sql": "b95491ff3bc10a63e07c6f2bc41bf35a7b280b6ba6ff8ee2a077cf4f94644b78",
+    "seed.sql": "8c3b4d1e8cc1119594de2a37ea050fd276dba5d993dbbb9944e5347fc6d32b34"
+  },
+  "status": "all_checks_passed",
+  "finished_at_utc": "2026-11-23T21:12:53.608605+00:00"
+}

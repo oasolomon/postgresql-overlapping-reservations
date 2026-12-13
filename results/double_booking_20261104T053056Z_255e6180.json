@@ -1,0 +1,93 @@
+{
+  "run_id": "20261104T053056Z_255e6180",
+  "purpose": "Controlled correctness demonstration; not a performance benchmark",
+  "started_at_utc": "2026-11-04T05:30:56.481828+00:00",
+  "database": "reservation_project",
+  "isolation_level": "READ COMMITTED",
+  "start_time": "2030-01-01T10:00:00+00:00",
+  "end_time": "2030-01-01T11:00:00+00:00",
+  "python_version": "3.14.2",
+  "psycopg2_version": "2.9.13 (dt dec pq3 ext lo64)",
+  "source_sha256": {
+    "demo_double_booking.py": "2cedd6d9ba879c774ebbc6fea83ddfe2222f52bf0aaa43a103e05eb2ecd49a2e",
+    "booking.py": "2a0dd2232cdf612fdf0469ac317f90dff73cb39d08f6967272680adbb388b1d6",
+    "setup_database.py": "e9133545c86b86588276388b8a9da2e9b5e843a8068cf104082ba76bdbe08bb2",
+    "schema.sql": "b95491ff3bc10a63e07c6f2bc41bf35a7b280b6ba6ff8ee2a077cf4f94644b78"
+  },
+  "status": "race_reproduced",
+  "postgresql_version": "PostgreSQL 18.0 on x86_64-windows, compiled by msvc-19.44.35215, 64-bit",
+  "resources": {
+    "sequential": 4,
+    "concurrent": 5
+  },
+  "users": {
+    "alice": 1,
+    "bob": 2
+  },
+  "sequential": {
+    "requests": {
+      "alice": {
+        "status": "accepted",
+        "reservation_id": 1,
+        "saw_available": true,
+        "backend_pid": 92628
+      },
+      "bob": {
+        "status": "rejected_conflict",
+        "reservation_id": null,
+        "saw_available": false,
+        "backend_pid": 106528
+      }
+    },
+    "committed_reservations": [
+      {
+        "reservation_id": 1,
+        "user_id": 1,
+        "start_time": "2030-01-01T10:00:00+00:00",
+        "end_time": "2030-01-01T11:00:00+00:00"
+      }
+    ],
+    "overlap_pairs": []
+  },
+  "concurrent": {
+    "requests": {
+      "alice": {
+        "status": "accepted",
+        "reservation_id": 3,
+        "saw_available": true,
+        "backend_pid": 87148
+      },
+      "bob": {
+        "status": "accepted",
+        "reservation_id": 2,
+        "saw_available": true,
+        "backend_pid": 90960
+      }
+    },
+    "committed_reservations": [
+      {
+        "reservation_id": 2,
+        "user_id": 2,
+        "start_time": "2030-01-01T10:00:00+00:00",
+        "end_time": "2030-01-01T11:00:00+00:00"
+      },
+      {
+        "reservation_id": 3,
+        "user_id": 1,
+        "start_time": "2030-01-01T10:00:00+00:00",
+        "end_time": "2030-01-01T11:00:00+00:00"
+      }
+    ],
+    "overlap_pairs": [
+      [
+        2,
+        3
+      ]
+    ]
+  },
+  "checks": {
+    "sequential_control_passed": true,
+    "concurrent_race_verified": true
+  },
+  "finished_at_utc": "2026-11-04T05:31:00.910099+00:00"
+}

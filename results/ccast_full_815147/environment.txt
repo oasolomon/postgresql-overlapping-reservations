@@ -1,0 +1,28 @@
+mode=full job=815147 host=gpu0001 storage=node_local data_parent=/var/tmp/pbs.815147.bright04
+fstype=xfs
+CPU(s):                                  128
+Model name:                              AMD EPYC 7662 64-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      64
+Socket(s):                               2
+NUMA node(s):                            2
+               total        used        free      shared  buff/cache   available
+Mem:             502          63         403           1          41         439
+/dev/sda1       447G   25G  423G   6% /
+postgres (PostgreSQL) 18.7
+Python 3.12.16
+--- disk flush speed
+1 second per test
+O_DIRECT supported on this platform for open_datasync and open_sync.
+
+Compare file sync methods using one 8kB write:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                     21749.478 ops/sec      46 usecs/op
+        fdatasync                         20802.981 ops/sec      48 usecs/op
+        fsync                             19575.726 ops/sec      51 usecs/op
+        fsync_writethrough                              n/a
+        open_sync                         20385.735 ops/sec      49 usecs/op
+
+Compare file sync methods using two 8kB writes:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                     10718.421 ops/sec      93 usecs/op

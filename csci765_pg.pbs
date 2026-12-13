@@ -1,0 +1,88 @@
+#!/bin/bash
+#PBS -N csci765_pg
+#PBS -q training
+#PBS -W group_list=x-ccast-prj-training
+#PBS -l select=1:ncpus=16:mem=64gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+
+# Runs a private, temporary PostgreSQL server for this job only.
+# MODE=pilot runs a shortened check; MODE=full runs the official experiment.
+set -u
+MODE="${MODE:-pilot}"
+ROOT="/mmfs1/scratch/$USER/csci765_reservation"
+ENV_BIN="$ROOT/env/bin"
+JOB="${PBS_JOBID%%.*}"
+OUT="$ROOT/results/${MODE}_${JOB}"
+PORT=55432
+mkdir -p "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+
+choose_data_parent() {
+    local candidate fstype free_kb
+    for candidate in "${TMPDIR:-}" /local/scratch /local /scratch /tmp; do
+        [ -n "$candidate" ] && [ -d "$candidate" ] && [ -w "$candidate" ] || continue
+        fstype=$(df --output=fstype "$candidate" | tail -1 | tr -d ' ')
+        free_kb=$(df --output=avail "$candidate" | tail -1 | tr -d ' ')
+        case "$fstype" in
+            gpfs|nfs*|lustre|tmpfs|ramfs|overlay) continue ;;
+        esac
+        [ "$free_kb" -gt 5000000 ] && { echo "$candidate"; return 0; }
+    done
+    return 1
+}
+
+if DATA_PARENT=$(choose_data_parent); then
+    STORAGE=node_local
+else
+    DATA_PARENT="$ROOT/run_tmp"
+    mkdir -p "$DATA_PARENT"
+    STORAGE=shared
+fi
+WORK=$(mktemp -d "$DATA_PARENT/csci765.XXXXXX")
+SOCKET=$(mktemp -d /tmp/csci765s.XXXXXX)
+chmod 700 "$WORK" "$SOCKET"
+
+cleanup() {
+    "$ENV_BIN/pg_ctl" stop -D "$WORK/data" -m fast -w >/dev/null 2>&1
+    rm -rf "$WORK" "$SOCKET"
+}
+trap cleanup EXIT
+
+{
+    echo "mode=$MODE job=$JOB host=$(hostname) storage=$STORAGE data_parent=$DATA_PARENT"
+    echo "fstype=$(df --output=fstype "$WORK" | tail -1 | tr -d ' ')"
+    lscpu | grep -E '^(Model name|CPU\(s\)|Thread|Core|Socket|NUMA node\(s\))'
+    free -g | head -2
+    df -h "$WORK" | tail -1
+    "$ENV_BIN/postgres" --version
+    "$ENV_BIN/python" --version
+    echo "--- disk flush speed"
+    "$ENV_BIN/pg_test_fsync" -s 1 -f "$WORK/fsync.test" 2>&1 | sed -n '1,14p'
+} | tee "$OUT/environment.txt"
+
+"$ENV_BIN/initdb" -D "$WORK/data" -U postgres -A trust -E UTF8 --no-locale >/dev/null
+"$ENV_BIN/pg_ctl" start -D "$WORK/data" -w -l "$OUT/postgres.log" \
+    -o "-p $PORT -c listen_addresses='' -c unix_socket_directories=$SOCKET -c unix_socket_permissions=0700" \
+    || { echo "PostgreSQL failed to start"; exit 1; }
+
+export PGPASSWORD=unused PYTHONDONTWRITEBYTECODE=1
+cd "$ROOT/code" || exit 1
+"$ENV_BIN/python" test_run_experiment.py 2>&1 | tail -3
+
+if [ "$MODE" = "full" ]; then
+    CHECK_ROUNDS=50
+    EXPERIMENT_ARGS=(--requests 60000)
+else
+    CHECK_ROUNDS=10
+    EXPERIMENT_ARGS=(--repeats 1)
+fi
+
+"$ENV_BIN/python" check_strategies.py --host "$SOCKET" --port "$PORT" --rounds "$CHECK_ROUNDS" --results-dir "$OUT"
+CHECK_EXIT=$?
+EXPERIMENT_EXIT=skipped
+if [ "$CHECK_EXIT" -eq 0 ]; then
+    "$ENV_BIN/python" run_experiment.py --host "$SOCKET" --port "$PORT" --results-dir "$OUT" "${EXPERIMENT_ARGS[@]}"
+    EXPERIMENT_EXIT=$?
+fi
+echo "FINISHED check_exit=$CHECK_EXIT experiment_exit=$EXPERIMENT_EXIT storage=$STORAGE"

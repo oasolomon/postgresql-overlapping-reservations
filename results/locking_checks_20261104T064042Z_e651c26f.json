@@ -1,0 +1,292 @@
+{
+  "run_id": "20261104T064042Z_e651c26f",
+  "purpose": "Correctness checks; not a performance benchmark",
+  "started_at_utc": "2026-11-04T06:40:42.323179+00:00",
+  "database": "reservation_project",
+  "isolation_level": "READ COMMITTED",
+  "python_version": "3.14.2",
+  "psycopg2_version": "2.9.13 (dt dec pq3 ext lo64)",
+  "cases": {
+    "identical": {
+      "passed": true,
+      "requests": {
+        "alice": {
+          "request": {
+            "user_id": 1,
+            "resource_id": 6,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T11:00:00+00:00"
+          },
+          "status": "accepted",
+          "reservation_id": 4,
+          "saw_available": true,
+          "backend_pid": 114564
+        },
+        "bob": {
+          "request": {
+            "user_id": 2,
+            "resource_id": 6,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T11:00:00+00:00"
+          },
+          "status": "rejected_conflict",
+          "reservation_id": null,
+          "saw_available": false,
+          "backend_pid": 114572
+        }
+      },
+      "committed_reservations": [
+        {
+          "resource_id": 6,
+          "reservation_id": 4,
+          "user_id": 1,
+          "start_time": "2030-01-01T10:00:00+00:00",
+          "end_time": "2030-01-01T11:00:00+00:00"
+        }
+      ],
+      "overlap_pairs": [],
+      "expected_statuses": [
+        "accepted",
+        "rejected_conflict"
+      ],
+      "expected_committed_count": 1,
+      "lock_wait_observation": {
+        "observed": true,
+        "guard_backend_pid": 114528,
+        "client_backend_pids": [
+          114572,
+          114564
+        ],
+        "blocking_pids": {
+          "114564": [
+            114528
+          ],
+          "114572": [
+            114564
+          ]
+        }
+      }
+    },
+    "partial": {
+      "passed": true,
+      "requests": {
+        "alice": {
+          "request": {
+            "user_id": 1,
+            "resource_id": 7,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T11:00:00+00:00"
+          },
+          "status": "rejected_conflict",
+          "reservation_id": null,
+          "saw_available": false,
+          "backend_pid": 111292
+        },
+        "bob": {
+          "request": {
+            "user_id": 2,
+            "resource_id": 7,
+            "start_time": "2030-01-01T10:30:00+00:00",
+            "end_time": "2030-01-01T11:30:00+00:00"
+          },
+          "status": "accepted",
+          "reservation_id": 5,
+          "saw_available": true,
+          "backend_pid": 113680
+        }
+      },
+      "committed_reservations": [
+        {
+          "resource_id": 7,
+          "reservation_id": 5,
+          "user_id": 2,
+          "start_time": "2030-01-01T10:30:00+00:00",
+          "end_time": "2030-01-01T11:30:00+00:00"
+        }
+      ],
+      "overlap_pairs": [],
+      "expected_statuses": [
+        "accepted",
+        "rejected_conflict"
+      ],
+      "expected_committed_count": 1
+    },
+    "adjacent": {
+      "passed": true,
+      "requests": {
+        "alice": {
+          "request": {
+            "user_id": 1,
+            "resource_id": 8,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T11:00:00+00:00"
+          },
+          "status": "accepted",
+          "reservation_id": 7,
+          "saw_available": true,
+          "backend_pid": 113180
+        },
+        "bob": {
+          "request": {
+            "user_id": 2,
+            "resource_id": 8,
+            "start_time": "2030-01-01T11:00:00+00:00",
+            "end_time": "2030-01-01T12:00:00+00:00"
+          },
+          "status": "accepted",
+          "reservation_id": 6,
+          "saw_available": true,
+          "backend_pid": 111168
+        }
+      },
+      "committed_reservations": [
+        {
+          "resource_id": 8,
+          "reservation_id": 6,
+          "user_id": 2,
+          "start_time": "2030-01-01T11:00:00+00:00",
+          "end_time": "2030-01-01T12:00:00+00:00"
+        },
+        {
+          "resource_id": 8,
+          "reservation_id": 7,
+          "user_id": 1,
+          "start_time": "2030-01-01T10:00:00+00:00",
+          "end_time": "2030-01-01T11:00:00+00:00"
+        }
+      ],
+      "overlap_pairs": [],
+      "expected_statuses": [
+        "accepted",
+        "accepted"
+      ],
+      "expected_committed_count": 2
+    },
+    "different_resources": {
+      "passed": true,
+      "requests": {
+        "alice": {
+          "request": {
+            "user_id": 1,
+            "resource_id": 9,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T11:00:00+00:00"
+          },
+          "status": "accepted",
+          "reservation_id": 9,
+          "saw_available": true,
+          "backend_pid": 107452
+        },
+        "bob": {
+          "request": {
+            "user_id": 2,
+            "resource_id": 10,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T11:00:00+00:00"
+          },
+          "status": "accepted",
+          "reservation_id": 8,
+          "saw_available": true,
+          "backend_pid": 110444
+        }
+      },
+      "committed_reservations": [
+        {
+          "resource_id": 9,
+          "reservation_id": 9,
+          "user_id": 1,
+          "start_time": "2030-01-01T10:00:00+00:00",
+          "end_time": "2030-01-01T11:00:00+00:00"
+        },
+        {
+          "resource_id": 10,
+          "reservation_id": 8,
+          "user_id": 2,
+          "start_time": "2030-01-01T10:00:00+00:00",
+          "end_time": "2030-01-01T11:00:00+00:00"
+        }
+      ],
+      "overlap_pairs": [],
+      "expected_statuses": [
+        "accepted",
+        "accepted"
+      ],
+      "expected_committed_count": 2
+    },
+    "invalid_times": {
+      "passed": true,
+      "requests": {
+        "zero_duration": {
+          "request": {
+            "user_id": 1,
+            "resource_id": 11,
+            "start_time": "2030-01-01T10:00:00+00:00",
+            "end_time": "2030-01-01T10:00:00+00:00"
+          },
+          "status": "rejected_invalid_time",
+          "reservation_id": null
+        },
+        "reversed_interval": {
+          "request": {
+            "user_id": 2,
+            "resource_id": 11,
+            "start_time": "2030-01-01T11:00:00+00:00",
+            "end_time": "2030-01-01T10:00:00+00:00"
+          },
+          "status": "rejected_invalid_time",
+          "reservation_id": null
+        }
+      },
+      "committed_reservations": [],
+      "overlap_pairs": [],
+      "expected_statuses": [
+        "rejected_invalid_time",
+        "rejected_invalid_time"
+      ],
+      "expected_committed_count": 0
+    },
+    "database_constraint": {
+      "passed": true,
+      "attempts": [
+        {
+          "case": "zero_duration",
+          "passed": true,
+          "sqlstate": "23514",
+          "constraint": "reservations_positive_duration",
+          "error": "new row for relation \"reservations\" violates check constraint \"reservations_positive_duration\"\nDETAIL:  Failing row contains (10, 1, 11, 2030-01-01 10:00:00+00, 2030-01-01 10:00:00+00, 2026-11-04 06:40:47.33871+00).\n"
+        },
+        {
+          "case": "reversed_interval",
+          "passed": true,
+          "sqlstate": "23514",
+          "constraint": "reservations_positive_duration",
+          "error": "new row for relation \"reservations\" violates check constraint \"reservations_positive_duration\"\nDETAIL:  Failing row contains (11, 1, 11, 2030-01-01 10:00:00+00, 2030-01-01 09:00:00+00, 2026-11-04 06:40:47.399074+00).\n"
+        }
+      ],
+      "committed_reservations": [],
+      "overlap_pairs": []
+    }
+  },
+  "status": "all_checks_passed",
+  "source_sha256": {
+    "booking_locked.py": "fc8d5854b79557eeb7df35c3cfd69c20128e3dc1435a0b01677534e03a69ed32",
+    "check_resource_locking.py": "17eb94d69e925fabd9fd3bc4519f7d235144e44fd58d18a701541cbb45d54140",
+    "demo_double_booking.py": "2cedd6d9ba879c774ebbc6fea83ddfe2222f52bf0aaa43a103e05eb2ecd49a2e",
+    "setup_database.py": "e9133545c86b86588276388b8a9da2e9b5e843a8068cf104082ba76bdbe08bb2",
+    "schema.sql": "b95491ff3bc10a63e07c6f2bc41bf35a7b280b6ba6ff8ee2a077cf4f94644b78"
+  },
+  "postgresql_version": "PostgreSQL 18.0 on x86_64-windows, compiled by msvc-19.44.35215, 64-bit",
+  "users": {
+    "alice": 1,
+    "bob": 2
+  },
+  "resources": {
+    "identical": 6,
+    "partial": 7,
+    "adjacent": 8,
+    "different_a": 9,
+    "different_b": 10,
+    "invalid": 11
+  },
+  "finished_at_utc": "2026-11-04T06:40:47.457383+00:00"
+}
